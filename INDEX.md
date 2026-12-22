@@ -103,8 +103,7 @@ research/                       the strategy, the thesis and the raw market rese
    this org → then `spec/` moves to a neutral steward.
 4. **The format is free forever**; the money is in trust (custody, rotation, availability, evidence
    an auditor accepts).
-5. **`agent-payments` is the portable one** — no enclave, no host keys. The existing
-   `vela-policy-engine` recipe is its host-bound twin.
+5. **`agent-payments` is the portable one** — no enclave, no host keys.
 6. **No access to anyone's conversations.** It is a library the agent's own runtime calls at the
    point of authorisation.
 7. **No money spent** until someone buys or commits to buy.
@@ -116,12 +115,7 @@ research/                       the strategy, the thesis and the raw market rese
 9. **This is not a competing standard.** AEP (A-Comm Technologies) is the evidence *chain*; this is
    the intent-and-conformance layer. They compose. The repo says so in `spec/SPEC.md` §1.2, in the
    README and in the prior-art table.
-10. **The recipe is NOT an entry in `SYNSEMA/recipes`.** That catalogue was last pushed on
-    **6-oct-2026** and every entry in it is a `vela-*` recipe bound to Horizen's Vela (the devnet,
-    the `VELA_*` secrets, the enclave). It is a Vela-era artefact: it will either be rewritten
-   around Vela's retirement or go with it, and a portable, non-Vela recipe filed there would be
-   either lost in that refactor or would make the catalogue incoherent. **The recipe lives as its
-   own repository in the organisation** and is distributed as such.
+10. **The recipe is NOT an entry in `SYNSEMA/recipes`.** It is distributed independently.
 11. **The distribution does not depend on the platform catalogue.** Three channels, in order of how
     portable they are:
     - **The format** — `git clone`, or the package channel: a `synsema.json` index under a stable

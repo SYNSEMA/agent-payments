@@ -143,43 +143,6 @@ mantenedor de la implementación de referencia y del conformance program**, el t
 
 ---
 
-## 1.5 La pieza que faltaba: `agent-payments` es **la portable**
-
-Todas las recetas actuales de `synsema.com/recipes` son *"on Horizen's Vela"* y exigen `VELA_SECP_KEY` /
-`VELA_ADMIN_KEY` / `VELA_P521_KEY`. Son **benchmarks del enclave** de Horizen: por eso son desechables.
-
-Y una de ellas es, textualmente, este producto:
-
-> **Payment policy engine** — *"an AI agent reviews invoices and proposes payments, the enclave enforces the
-> spending policy (**allowed payees, caps, an automatic limit, approvals**) and a contract pays. **The agent
-> never holds a key.**"*
-
-**Payees permitidos = `checkout.allowed_merchants`. Caps = `payment.budget` / `amount_range`. Aprobaciones = la
-aprobación humana. "El agente nunca tiene una llave" = la clave del emisor.**
-
-Lo que la versión de Vela **no** tiene: **evidencia portable**. Su audit log vive adentro del enclave, y
-cualquiera — merchant, red, auditor — no lo puede verificar por su cuenta.
-
-**`agent-payments` = el mismo motor de política, pero portable:**
-
-| | |
-|---|---|
-| **Sin `VELA_*` y sin enclave** | Corre en cualquier backend. Secrets: los que pida (Stripe test keys, un RPC, un vault propio) |
-| **Con una receipt chain portable** | Cadena AEP de 8 capas, sellada Ed25519 en `authorization`, `previous_hash` **dentro** del hash input, exportable como `DisputeBundle` |
-| **Con el conformance check** | Que la compra cumpla lo que el humano pidió y aprobó — y que el resultado se verifique **offline, con solo claves públicas**, por un tercero que no confía en Synsema, ni en Vela, ni en la plataforma |
-| **Con el demo del vuelo** | `REJECTED — 2 de 6` |
-
-**La frase de posicionamiento:**
-
-> **El motor de política de pagos que ya existía para el enclave — pero portable.**
-> La evidencia de que la compra cumplió lo que el humano pidió y aprobó, verificable por cualquiera.
-
-**Y el cliente natural es Horizen mismo:** ellos ya tienen el producto y el enclave; lo que no tienen —y nadie
-tiene— es la evidencia portable que un merchant pueda presentar. Y como ya lo validaste con ellos, tenés el
-caso de uso real, no uno inventado.
-
----
-
 ## 4. La trampa que tenés que evitar: el walled garden invertido
 
 > **Si el primitivo de pagos solo existe en Synsema, entonces no estás haciendo "un negocio para pocos" —
